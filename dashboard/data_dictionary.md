@@ -4,8 +4,8 @@ This document provides schema definitions and column-by-column descriptions for 
 
 ---
 
-## 1. `devices_scored.csv` (3,454 rows, 23 columns)
-Granular, device-level dataset containing original specifications, engineered variables, price quartile assignments, and out-of-fold model predictions and residuals.
+## 1. `devices_scored.csv` (3,454 rows, 26 columns)
+Granular, device-level dataset containing original specifications, engineered variables, price quartile assignments, model predictions, residuals, and UI grouping/filtering helper attributes.
 
 - `device_brand`: Manufacturer brand name associated with the device (categorical).
 - `os`: Primary operating system installed on the device (Android, iOS, Windows, Others).
@@ -28,15 +28,19 @@ Granular, device-level dataset containing original specifications, engineered va
 - `price_ratio`: Estimated ratio of used price to new retail price (`exp(normalized_used_price - normalized_new_price)`).
 - `usage_bucket`: Discrete wear bracket based on `days_used` ('0-199', '200-399', '400-599', '600-799', '800-999', '1000+').
 - `price_quartile`: Original new price quartile from `pd.qcut` over `normalized_new_price` ('q1', 'q2', 'q3', 'q4').
+- `usage_bucket_order`: Integer sorting index from 1 to 6 corresponding to `usage_bucket` ('0-199' = 1, ..., '1000+' = 6).
+- `screen_group`: Categorical display label; "Large screen (20 cm+)" if `large_screen` is 1, else "Standard screen".
+- `connectivity_5g`: Categorical display label; "5G" if `has_5g` is 1, else "No 5G".
 - `rf_oof_prediction`: Out-of-fold predicted used price from a 5-fold cross-validated Random Forest using 14 hardware/temporal features (excluding brand and OS).
 - `rf_residual`: Difference between actual used price and out-of-fold prediction (`normalized_used_price - rf_oof_prediction`) in log units.
 
 ---
 
-## 2. `usage_summary.csv` (6 rows, 5 columns)
-Aggregated price retention and usage metrics summarized across ordered usage buckets.
+## 2. `usage_summary.csv` (6 rows, 6 columns)
+Aggregated price retention and usage metrics summarized across ordered usage buckets with numeric sorting order.
 
 - `usage_bucket`: Discrete wear bracket based on duration of use ('0-199', '200-399', '400-599', '600-799', '800-999', '1000+').
+- `usage_bucket_order`: Integer sorting index from 1 to 6 corresponding to the chronological usage bucket order.
 - `n`: Total count of devices recorded within the usage bucket.
 - `median_price_ratio`: Median price retention ratio (`price_ratio`) within the usage bucket.
 - `mean_price_ratio`: Mean price retention ratio (`price_ratio`) within the usage bucket.
@@ -67,7 +71,7 @@ Aggregated retail pricing, used pricing, and retention metrics across original r
 
 ---
 
-## 5. `brand_summary.csv` (26 rows, 13 columns)
+## 5. `brand_summary.csv` (26 rows, 14 columns)
 Brand-level retention, usage, out-of-fold residuals, and bootstrap confidence intervals for brands with at least 30 devices (excluding 'Others').
 
 - `device_brand`: Manufacturer brand name.
@@ -77,6 +81,7 @@ Brand-level retention, usage, out-of-fold residuals, and bootstrap confidence in
 - `mean_days_used`: Average duration of use in days across all devices of this brand.
 - `n_400_999_days`: Count of devices for this brand falling within the 400 to 999 days of use window.
 - `mean_price_ratio_400_999_days`: Mean price retention ratio for devices of this brand with 400 to 999 days of use.
+- `n400_999_flag`: Sample size status flag for the 400 to 999 days subcohort; "small sample" if `n_400_999_days` is below 30, else "ok".
 - `mean_rf_residual`: Average out-of-fold Random Forest pricing residual across all devices of this brand (log units).
 - `ci_lower_residual`: Lower bound of the 95% bootstrap confidence interval for `mean_rf_residual` (1,000 resamples, seed 42).
 - `ci_upper_residual`: Upper bound of the 95% bootstrap confidence interval for `mean_rf_residual` (1,000 resamples, seed 42).
