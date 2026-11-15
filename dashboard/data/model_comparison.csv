@@ -1,0 +1,7 @@
+model,features,test_r2,test_rmse,test_mae
+Baseline 1: Training Mean,None (constant mean),-0.0009,0.5699,0.4422
+Baseline 2: Simple Linear Regression,normalized_new_price only,0.6887,0.3179,0.2547
+Linear Regression (All Features),All (14 numeric + 2 categorical),0.837,0.23,0.1834
+Random Forest (All Features),All (14 numeric + 2 categorical),0.8549,0.217,0.1738
+Linear Regression (No New Price),All features except normalized_new_price,0.7415,0.2896,0.2181
+Random Forest (No New Price),All features except normalized_new_price,0.8106,0.2479,0.1959

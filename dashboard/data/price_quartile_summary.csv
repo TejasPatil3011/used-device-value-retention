@@ -1,0 +1,5 @@
+price_quartile,n,mean_new_price,mean_used_price,median_price_ratio,mean_price_ratio
+q1,864,4.3764,3.7315,0.5269,0.5501
+q2,863,5.0241,4.2617,0.4853,0.4898
+q3,863,5.451,4.547,0.4142,0.4246
+q4,864,6.0809,4.9186,0.3297,0.3308
