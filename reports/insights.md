@@ -11,3 +11,11 @@
 - **Engineered `price_ratio` feature**: Computed `exp(normalized_used_price - normalized_new_price)` under the natural log price assumption to directly capture the fraction of original price retained upon resale.
 - **Engineered `usage_bucket` feature**: Binned `days_used` into discrete tranches (`0-199`, `200-399`, `400-599`, `600-799`, `800-999`, `1000+`) to enable non-linear usage and wear analysis.
 - **Verified completeness and row integrity**: Confirmed that all missing values were reduced to 0 across all 20 columns while preserving the exact original 3,454 row count.
+
+## Key findings
+
+- **Original price tier is the primary driver of value retention**: Devices in the cheapest quartile (`price_q1`) retain 55.0% of their initial value (`log_gap = 0.6449`), whereas the priciest tier (`price_q4`) drops to 33.1% retention (`log_gap = 1.1629`), showing that percentage depreciation is structurally steeper for higher-priced hardware.
+- **Brand retention advantages diminish under usage controls**: Realme initially ranked #1 overall due to having mostly newer devices (avg 313.4 days used), but dropped out when controlling for usage duration (400–999 days) with only 10 qualifying devices, leaving Xiaomi as the leader with 54.5% retention across 79 comparable devices.
+- **Depreciation plateaus because active usage duration caps at three years**: While average usage duration tracks release year between 2017 and 2020 (229.3 to 714.0 days), older devices from 2013 to 2016 plateau at approximately 810 to 818 days with a strict ceiling at 1,094 days, explaining why price retention flattens past age four.
+- **5G value retention is constrained by premium launch pricing**: In the 2019–2020 release window, 5G devices retained only 38.3% of their value compared to 56.0% for non-5G models, driven by 5G devices launching at significantly higher initial price points (avg normalized new price of 6.25 vs 5.28).
+- **Apple exhibits high resale prices but low retention ratios across small cohorts**: Across all 39 Apple devices (including 3 recorded under `os = 'Others'`), annual retention trailed all-brand averages because every release cohort launched in the highest price tier and older cohorts accumulated extensive usage (up to 930.5 days).

@@ -50,15 +50,16 @@ ORDER BY release_year ASC;
 
 ---
 
--- Business Question: How does price retention change as device age (in elapsed years) increases from newest to oldest?
--- Filter requirement: Requires at least 30 devices per age cohort (HAVING COUNT(*) >= 30).
+-- Business Question: Does days_used track device age across release years?
+-- Filter requirement: Requires at least 30 devices per release year (HAVING COUNT(*) >= 30).
 SELECT
-    device_age_years,
+    release_year,
     COUNT(*) AS device_count,
-    ROUND(AVG(price_ratio), 4) AS avg_price_ratio,
-    ROUND(AVG(days_used), 1) AS avg_days_used
+    ROUND(AVG(days_used), 1) AS avg_days_used,
+    MIN(days_used) AS min_days_used,
+    MAX(days_used) AS max_days_used
 FROM used_devices_clean
-GROUP BY device_age_years
+GROUP BY release_year
 HAVING COUNT(*) >= 30 -- Minimum sample size threshold
-ORDER BY device_age_years ASC;
--- Takeaway: 1-year-old devices retain the most value (price_ratio 0.5276, avg 229.3 days used, n=277), declining steadily as age increases up to 7-year-old (0.3967, n=642) and 8-year-old devices (0.3983, n=570).
+ORDER BY release_year ASC;
+-- Takeaway: Average days_used tracks release year only between 2017 and 2020 (rising from 229.3 to 714.0 days), but plateaus between 809.9 and 818.3 days for devices released from 2013 to 2016, with maximum usage capped at 1,094 days.
