@@ -26,6 +26,6 @@ data/used_devices.db
 data/raw/
 data/clean/
 dashboard/data/devices_scored.csv
-dashboard/*.pbix
+!dashboard/*.pbix
 
 
