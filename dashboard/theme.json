@@ -1,0 +1,7 @@
+{
+  "name": "Midnight cyan",
+  "dataColors": ["#22D3EE", "#6C6CF0", "#F58A3A", "#38BDF8", "#06B6D4", "#A78BFA", "#F5A623", "#94A3B8"],
+  "background": "#111B35",
+  "foreground": "#FFFFFF",
+  "tableAccent": "#22D3EE"
+}
