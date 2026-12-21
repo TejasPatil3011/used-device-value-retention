@@ -57,7 +57,7 @@ The Power BI file is not included; see dashboard/screenshots/overview.png.
 5. `04_modeling`: baselines, linear regression, random forest, cross-validation, permutation importance
 6. `05_resale_score`: brand effects from out-of-fold residuals with bootstrap intervals
 7. `06_dashboard_exports` and `07_export_audit`: dashboard data, checked against SQL
-8. `dashboard/`: Power BI report
+8. `dashboard/`: dashboard data files, theme and screenshot
 
 ## Limitations
 - Prices are normalized, and the log scale is assumed.
@@ -75,7 +75,7 @@ python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
 ```
-Run the notebooks in order. The SQLite database is rebuilt by `sql/load_to_sqlite.py` and `sql/01_load_clean_table.py`. Open `dashboard/used_device_dashboard.pbix` in Power BI Desktop; if the data source path breaks, use **Transform data → Data source settings** to point it at `dashboard/data/`.
+Run the notebooks in order. The SQLite database is rebuilt by `sql/load_to_sqlite.py` and `sql/01_load_clean_table.py`. The Power BI report is not included (it embeds the dataset); the screenshot above shows the dashboard. Notebook `06_dashboard_exports` regenerates the dashboard data files.
 
 ## Tools
 Python (pandas, scikit-learn, seaborn), SQL (SQLite), Power BI, Git.
