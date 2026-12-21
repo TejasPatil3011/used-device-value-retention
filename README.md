@@ -39,6 +39,8 @@ ReCell used device dataset (Kaggle): 3,454 rows, 15 columns. Prices are normaliz
 
 **Price ratio** = used price ÷ new price. All numbers below use medians unless stated.
 
+The Power BI file is not included; see dashboard/screenshots/overview.png.
+
 ## Key findings
 - **New price explains most of the used price.** On held-out data, new price alone gives R² 0.69. Adding specs, brand, OS, release year and usage reaches 0.84 (linear regression) and 0.85 (random forest), with a mean error of about 0.17 on the log-price scale (roughly 19% if prices are natural logs).
 - **Pricier devices keep less of their value:** 53% in the cheapest price quartile vs 33% in the priciest (about 860 devices each).
@@ -66,6 +68,8 @@ ReCell used device dataset (Kaggle): 3,454 rows, 15 columns. Prices are normaliz
 - These are associations, not causal effects.
 
 ## How to run
+Download the dataset from Kaggle (Used Phones & Tablets Pricing Dataset by ahsan81) and save it as data/raw/used_device_data.csv. The dataset is not included in this repository.
+
 ```
 python -m venv .venv
 .venv\Scripts\activate

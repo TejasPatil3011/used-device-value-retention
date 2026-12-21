@@ -22,4 +22,10 @@ __pycache__/
 data/*.db
 data/used_devices.db
 
+# Dataset and Power BI files
+data/raw/
+data/clean/
+dashboard/data/devices_scored.csv
+dashboard/*.pbix
+
 
